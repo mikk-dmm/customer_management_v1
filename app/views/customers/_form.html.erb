@@ -1,0 +1,38 @@
+<%= form_with(model: customer, local: true) do |form| %>
+  <div class="space-y-4">
+    <% if customer.errors.any? %>
+      <div class="bg-red-100 border border-red-400 text-red-700 p-4 rounded">
+        <h2 class="font-bold">エラーがあります:</h2>
+        <ul class="list-disc list-inside">
+          <% customer.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name, "名前", class: "block font-medium" %>
+      <%= form.text_field :name, class: "form-input mt-1 block w-full border rounded p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :email, "メール", class: "block font-medium" %>
+      <%= form.email_field :email, class: "form-input mt-1 block w-full border rounded p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :phone, "電話番号", class: "block font-medium" %>
+      <%= form.text_field :phone, class: "form-input mt-1 block w-full border rounded p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :address, "住所", class: "block font-medium" %>
+      <%= form.text_field :address, class: "form-input mt-1 block w-full border rounded p-2" %>
+    </div>
+
+    <div>
+      <%= form.submit class: "bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded" %>
+    </div>
+  </div>
+<% end %>

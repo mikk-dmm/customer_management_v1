@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: customer_management_v1
+  password: password123
+  host: localhost
+
+development:
+  <<: *default
+  database: customer_management_v1_development
+
+test:
+  <<: *default
+  database: customer_management_v1_test
+
+production:
+  <<: *default
+  database: customer_management_v1_production
+  username: customer_management_v1
+  password: <%= ENV["CUSTOMER_MANAGEMENT_V1_DATABASE_PASSWORD"] %>
